@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f2ece1" />
+    <meta name="description" content="Liquid Glass UI 组件库的手机预览页：真实 WebGL2 液态玻璃折射。" />
+    <title>Liquid Glass UI · 手机预览</title>
+    <script>
+      // Apply the saved theme before first paint so the page does not flash light for dark users.
+      try {
+        var t = localStorage.getItem('lg-preview-theme')
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
